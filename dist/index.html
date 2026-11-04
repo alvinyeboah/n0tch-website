@@ -277,18 +277,22 @@
   </div>
 </section>
 
-<section id="privacy">
-  <div class="band reveal">
-    <p class="kicker">Privacy</p>
-    <h2>Almost nothing<br>leaves your Mac.</h2>
-    <p>n0tch has no account and no analytics. The only time it talks to the internet is to look up an album cover from Apple's public iTunes search when your player does not provide one, and you can turn that off in Settings.</p>
-    <div class="facts">
-      <div class="fact"><b>No account</b><span>Nothing to sign in to.</span></div>
-      <div class="fact"><b>No telemetry</b><span>No analytics, crash reporting or tracking.</span></div>
-      <div class="fact"><b>One lookup</b><span>Song title and artist, to Apple, for a cover. Optional.</span></div>
-      <div class="fact"><b>Local only</b><span>Commands and hooks use a private socket on your Mac.</span></div>
+<section id="privacy" class="privacy" aria-labelledby="privh">
+  <div class="priv reveal">
+    <div class="priv-copy">
+      <p class="kicker">Privacy</p>
+      <h2 id="privh">Almost nothing<br>leaves your Mac.</h2>
+      <p>n0tch has no account and no analytics. The only time it talks to the internet is to look up an album cover from Apple's public iTunes search when your player does not provide one. You can turn that off in Settings.</p>
+      <p class="priv-links"><a class="btn" href="privacy">Read the privacy details</a><a class="plain" href="security">Security and permissions</a></p>
     </div>
-    <p class="small-print"><a href="privacy">Read the full privacy details</a> · <a href="security">Security and permissions</a></p>
+    <ul class="ledger" aria-label="What n0tch collects">
+      <li><span class="lk">Accounts</span><span class="lv none">None</span></li>
+      <li><span class="lk">Analytics</span><span class="lv none">None</span></li>
+      <li><span class="lk">Crash reports</span><span class="lv none">None</span></li>
+      <li><span class="lk">Advertising</span><span class="lv none">None</span></li>
+      <li class="one"><span class="lk">Network calls<small>Song title and artist, to Apple, for a cover. Optional.</small></span><span class="lv one">1</span></li>
+      <li><span class="lk">Commands and hooks<small>A private socket on your Mac.</small></span><span class="lv local">Local</span></li>
+    </ul>
   </div>
 </section>
 
