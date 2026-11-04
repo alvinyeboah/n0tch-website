@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<title>Privacy — n0tch</title>
+<meta name="description" content="What n0tch reads on your Mac, the one thing that leaves it, and what it stores.">
+<link rel="canonical" href="https://n0tch.alvinyeboah.com/privacy">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="assets/favicon.png" width="30" height="30" alt="">n0tch</a>
+  <nav aria-label="Main navigation"><a href="./">Home</a><a href="security">Security</a><a class="btn small" href="./#download">Download</a></nav>
+</header>
+<main class="doc">
+  <h1>Privacy</h1>
+  <p class="lead">n0tch has no account, no analytics and no tracking. Almost everything it does happens on your Mac. This page says exactly what it reads, what leaves your Mac, and what it keeps.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li>No account, no sign-in, no analytics, no crash reporting, no advertising.</li>
+    <li>The only network request n0tch makes is an optional album cover lookup (see below). You can switch it off.</li>
+    <li>This website uses no cookies and no analytics either.</li>
+  </ul>
+
+  <h2>What n0tch reads on your Mac</h2>
+  <p>These stay on your Mac. n0tch does not upload them anywhere.</p>
+  <table>
+    <tr><th>What</th><th>Why</th></tr>
+    <tr><td>What is playing: title, artist, album, cover, progress, the app playing it</td><td>To draw the now-playing card and the lock screen record. Read from the Mac's own media controls.</td></tr>
+    <tr><td>Volume, brightness, battery and power state</td><td>For the lines around the notch and the battery warnings.</td></tr>
+    <tr><td>The volume and brightness keys, and two-finger scrolling while the cursor is over the notch</td><td>To handle them in place of the system pop-up. This uses the Accessibility permission. n0tch does not see or record any other keys or typing.</td></tr>
+    <tr><td>Names, sizes and progress of files in your Downloads folder</td><td>To show download progress. File contents are never read.</td></tr>
+    <tr><td>Your current Focus mode (its name and icon only)</td><td>To show a Focus indicator. n0tch does not read notifications, senders or allowed apps.</td></tr>
+    <tr><td>System audio levels (only if you turn on Real audio spectrum)</td><td>To make the level meter move with the sound. Only levels are measured; audio is never recorded or stored. macOS asks your permission first.</td></tr>
+  </table>
+  <p>If you tap the heart in Apple Music, n0tch asks the Music app to favorite the current song. macOS asks you to allow that.</p>
+
+  <h2>What leaves your Mac</h2>
+  <p>One thing, and only sometimes: when your player does not provide a cover, n0tch asks <b>Apple's public iTunes search</b> for one, sending the <b>song title and artist</b>. Apple's own privacy policy applies to that request. No other information is sent, and nothing is sent when a cover is already available.</p>
+  <p>You can turn it off in <b>Settings → Now Playing → Look up missing album covers online</b>. n0tch then shows a placeholder instead.</p>
+
+  <h2>What n0tch keeps</h2>
+  <ul>
+    <li><b>Settings</b>, in the standard macOS preferences for n0tch.</li>
+    <li><b>The shelf.</b> Files, images, links and text you drop on the notch are copied to <code>~/Library/Application Support/n0tch/shelf</code>. They are deleted after an hour unless you pin them. Pinned items stay until you remove them.</li>
+    <li><b>A local control socket</b> in the same folder, used by the <code>n0tch</code> command and hooks. It is private to your user account.</li>
+  </ul>
+  <p>n0tch does not keep a history of what you played, downloaded or did.</p>
+
+  <h2>Questions</h2>
+  <p>Open an issue at <a href="https://github.com/alvinyeboah/n0tch/issues">github.com/alvinyeboah/n0tch</a>. Please do not include private information.</p>
+  <p><small>Last updated 4 November 2026 for n0tch 0.1.0.</small></p>
+</main>
+<footer>
+  <span>© 2026 Alvin Yeboah</span>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="security">Security</a><a href="https://github.com/alvinyeboah/n0tch">GitHub</a></nav>
+</footer>
+</body>
+</html>

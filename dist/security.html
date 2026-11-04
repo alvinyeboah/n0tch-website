@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07080c">
+<title>Security — n0tch</title>
+<meta name="description" content="The permissions n0tch asks for, the private macOS features it uses, and how to report a problem.">
+<link rel="canonical" href="https://n0tch.alvinyeboah.com/security">
+<link rel="icon" href="assets/favicon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="./"><img src="assets/favicon.png" width="30" height="30" alt="">n0tch</a>
+  <nav aria-label="Main navigation"><a href="./">Home</a><a href="privacy">Privacy</a><a class="btn small" href="./#download">Download</a></nav>
+</header>
+<main class="doc">
+  <h1>Security</h1>
+  <p class="lead">n0tch is an early developer preview built by one person. It has not had an independent security audit. This page is plain about what it can do, which private macOS features it relies on, and how to report a problem.</p>
+
+  <h2>Report a vulnerability</h2>
+  <p>Please report problems <b>privately</b>, not in a public issue:</p>
+  <p><a class="btn primary" href="https://github.com/alvinyeboah/n0tch/security/advisories/new">Open a private security report</a></p>
+  <p>Include the n0tch version, your macOS version, what you did, and what happened. Remove passwords, tokens and private data.</p>
+
+  <h2>Permissions it asks for</h2>
+  <table>
+    <tr><th>Permission</th><th>What it is used for</th></tr>
+    <tr><td>Accessibility</td><td>Taking over the volume and brightness keys and reading scrolling over the notch. n0tch listens only for those media keys and scroll gestures, not for typing.</td></tr>
+    <tr><td>Audio capture (optional)</td><td>Measuring system audio levels for the level meter. Off by default. Audio is not recorded.</td></tr>
+    <tr><td>Automation of Music (optional)</td><td>Favoriting the current song in Apple Music when you tap the heart.</td></tr>
+    <tr><td>Downloads folder</td><td>Showing download progress. macOS may ask to allow access.</td></tr>
+  </table>
+  <p>n0tch installs no background service and no privileged helper, and never asks for an administrator password.</p>
+
+  <h2>Private macOS features it uses</h2>
+  <p>A few things have no public API on the Mac, so n0tch uses private system interfaces. Apple can change them in any macOS update, which could stop a feature working. n0tch is built so that if one is missing, only that feature switches off.</p>
+  <ul>
+    <li><b>Now playing.</b> A small helper library loaded into Apple's own <code>perl</code> reads what is playing, because macOS no longer lets other apps do it directly.</li>
+    <li><b>Brightness.</b> Read and set through the system's display services.</li>
+    <li><b>Lock screen.</b> A window is shown above the lock screen using a system window-level feature. Experimental, tested on macOS 27.</li>
+  </ul>
+
+  <h2>The lock screen</h2>
+  <p>The lock screen record is only a picture. It cannot read what you type, does not touch Touch ID or the password field, ignores the mouse, and leaves the area around the macOS clock and sign-in field clear. You can turn it off in Settings.</p>
+
+  <h2>Local control</h2>
+  <p>The <code>n0tch</code> command, the Claude Code and Codex hooks and the <code>n0tch://</code> link scheme all talk to the app on your own Mac. The control socket lives in a folder only your account can open and checks that the caller is your account. Messages are small and limited. A click action can only open a web link, reveal a file in Finder, or open Aether. Nothing can run a shell command.</p>
+  <p>Any program running as you can ask n0tch to show a message on the notch, the same as it could run the command itself.</p>
+
+  <h2>Verifying a download</h2>
+  <p>Every release is signed with a Developer ID certificate and notarized by Apple. The release page lists a SHA-256 checksum for each file:</p>
+  <p><code>shasum -a 256 n0tch-0.1.0.dmg</code></p>
+
+  <p><small>Last updated 4 November 2026 for n0tch 0.1.0.</small></p>
+</main>
+<footer>
+  <span>© 2026 Alvin Yeboah</span>
+  <nav aria-label="Footer"><a href="./">Home</a><a href="privacy">Privacy</a><a href="https://github.com/alvinyeboah/n0tch">GitHub</a></nav>
+</footer>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050609">
+<title>n0tch — The notch, finally useful</title>
+<meta name="description" content="n0tch turns the Mac notch into a live, glanceable surface: now playing, volume and brightness, downloads, AI tasks and a spinning record on your lock screen. Native Swift, no account, no telemetry.">
+<link rel="canonical" href="https://n0tch.alvinyeboah.com/">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="n0tch">
+<meta property="og:title" content="n0tch — The notch, finally useful">
+<meta property="og:description" content="Now playing, volume, downloads, AI tasks and a spinning record on your lock screen, all around the Mac notch. Native Swift, no telemetry.">
+<meta property="og:url" content="https://n0tch.alvinyeboah.com/">
+<meta property="og:image" content="https://n0tch.alvinyeboah.com/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="n0tch — The notch, finally useful">
+<meta name="twitter:description" content="A live, glanceable surface around the Mac notch. Native Swift, no telemetry.">
+<meta name="twitter:image" content="https://n0tch.alvinyeboah.com/assets/og.jpg">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"n0tch","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14+","description":"n0tch turns the Mac notch into a live, glanceable surface: now playing, volume and brightness, downloads, AI tasks and a spinning record on the lock screen.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://n0tch.alvinyeboah.com/","downloadUrl":"https://github.com/alvinyeboah/n0tch/releases/latest"}</script>
+</head>
+<body>
+<a class="skip" href="#play">Skip to the demo</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="cursor-glow" id="cursorglow" aria-hidden="true"></div>
+
+<header class="nav top" id="nav">
+  <a class="brand" href="#top"><img src="assets/favicon.png" width="30" height="30" alt="">n0tch</a>
+  <nav aria-label="Main navigation">
+    <a href="#trace">The line</a>
+    <a href="#lock">Lock screen</a>
+    <a href="#play">Try it</a>
+    <a href="#privacy">Privacy</a>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- 1. Dive into the notch -->
+<section class="chapter" id="dive" data-chapter="dive">
+  <div class="stage">
+    <div class="wall" id="dwall"></div>
+    <div class="dive-copy" id="dcopy">
+      <p class="eyebrow">Developer preview · macOS 14+ · Apple Silicon</p>
+      <h1>The notch,<br><span class="grad">finally useful.</span></h1>
+      <p class="lede">Your music, volume, downloads and AI tasks, and a spinning record on your lock screen. Native Swift. No account. No telemetry.</p>
+      <div class="cta"><a class="btn primary magnet" href="#download">Download for Mac</a><a class="btn magnet" href="#play">Try the demo</a></div>
+    </div>
+    <div class="anchor" id="danchor"><div class="sn" data-notch></div></div>
+    <div class="big-label" id="dlabel"><span class="bl-name" id="dlname">Volume</span><span class="bl-val" id="dlval">0%</span></div>
+    <p class="end-line" id="dend">Hover. Press. Scroll.<br><span class="grad">It is all one surface.</span></p>
+    <div class="cue" id="dcue" aria-hidden="true"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- 2. The trace -->
+<section class="chapter" id="trace" data-chapter="trace">
+  <div class="stage dark">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="chapter-copy left">
+      <p class="kicker">The line</p>
+      <h2>A line that<br>tells you things.</h2>
+      <p>One idea runs through everything n0tch shows: a line that draws around the notch, from the left corner to the right. Empty is nothing. Full is everything.</p>
+      <ol class="steps" id="tsteps">
+        <li>Volume and brightness fill it as you press the keys.</li>
+        <li>Brightness gets its own colour.</li>
+        <li>Plug in and a green line grows to your charge, with a light running along it.</li>
+        <li>Low battery makes it breathe: amber, then red.</li>
+      </ol>
+    </div>
+    <div class="anchor" id="tanchor"><div class="sn" data-notch></div></div>
+    <div class="big-label right" id="tlabel"><span class="bl-name" id="tlname">Volume</span><span class="bl-val" id="tlval">0%</span></div>
+  </div>
+</section>
+
+<!-- 3. Now playing -->
+<section class="chapter" id="music" data-chapter="music">
+  <div class="stage dark">
+    <div class="aurora" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+    <div class="chapter-copy left">
+      <p class="kicker">Now playing</p>
+      <h2>Your music,<br>in glass.</h2>
+      <p>Hover the notch and it opens into a frosted card with big, evenly spaced controls. It follows whatever the Mac is playing: Apple Music, Spotify, a browser tab, anything.</p>
+      <ul class="bullets" id="mbullets">
+        <li>Cover, title and progress at a glance.</li>
+        <li>Pick where the sound plays from the output button.</li>
+        <li>Scroll over the notch for volume or to skip, with a tap on your trackpad for every step.</li>
+      </ul>
+    </div>
+    <div class="anchor" id="manchor"><div class="sn" data-notch></div></div>
+    <svg class="fcursor" id="mcursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 1.600L9.500 19z" fill="#fff" stroke="#000" stroke-width="1.400" stroke-linejoin="round"/></svg>
+  </div>
+</section>
+
+<!-- 4. Lock screen -->
+<section class="chapter" id="lock" data-chapter="lock">
+  <div class="stage lockstage">
+    <div class="lockwall" aria-hidden="true"></div>
+    <div class="lock-clock" id="lclock" aria-hidden="true"><div class="lc-date">Tuesday 4 November</div><div class="lc-time">9:41</div></div>
+    <div class="anchor" id="lanchor"><div class="sn" data-notch></div></div>
+    <div class="rec" id="lrec" aria-hidden="true">
+      <div class="rglow" id="lglow"></div>
+      <svg class="rring" viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="48"/><circle class="rp" id="lring" cx="50" cy="50" r="48" pathLength="100"/></svg>
+      <div class="vinyl2" id="lvinyl"></div>
+      <div class="sheen2"></div>
+      <div class="arm2" id="larm"></div>
+    </div>
+    <div class="sparkles" id="lsparks" aria-hidden="true"></div>
+    <div class="lock-title" id="ltitle"><b>Afterglow</b><span>The Lanterns</span></div>
+    <div class="lock-signin" aria-hidden="true"><i class="avatar"></i><span class="pillbox">Touch ID or Enter Password</span></div>
+    <div class="lock-dim" id="ldim" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h1zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg></div>
+    <div class="chapter-copy left lockcopy">
+      <p class="kicker">Lock screen</p>
+      <h2>A record,<br>on your lock screen.</h2>
+      <p>While music plays and your Mac is locked, a large record spins above the lock screen. The needle lowers, the record spins up, and the cover is the label. Pause and it coasts to a stop.</p>
+      <p class="fine">Experimental. It uses a private macOS feature, so it can break after a macOS update. Tested on macOS 27. The area around the clock and sign-in field is always left clear.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Activities -->
+<section class="chapter" id="act" data-chapter="act">
+  <div class="stage dark">
+    <div class="grid-bg" aria-hidden="true"></div>
+    <div class="act-wrap">
+      <div class="chapter-copy">
+        <p class="kicker">Activities</p>
+        <h2>Anything can<br>use the notch.</h2>
+        <p>A small <code>n0tch</code> command lets scripts, builds and AI tools draw on it. Hooks for Claude Code and Codex are included, so the notch can tell you when an agent finishes or needs you.</p>
+        <pre class="terminal live" id="term" aria-label="Example n0tch commands"></pre>
+      </div>
+      <div class="act-notch"><div class="anchor" id="aanchor"><div class="sn" data-notch></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Play with it -->
+<section class="playsec" id="play">
+  <div class="play-head">
+    <p class="kicker">Try it</p>
+    <h2>Now you.<br>Hover the notch.</h2>
+    <p class="lead">This is a working copy of the real thing. Hover it, press the buttons, pick a scene.</p>
+  </div>
+
+  <div class="desk" id="desk">
+    <div class="menubar" aria-hidden="true">
+      <span class="mb-left">
+        <svg class="apple" viewBox="0 0 24 24"><path d="M16.4 12.5c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.15-2.8.85-3.5.85s-1.8-.8-3-.8c-1.5 0-3 .9-3.8 2.3-1.600 2.800-.4 7 1.200 9.300.8 1.100 1.700 2.400 2.900 2.300 1.200-.05 1.600-.75 3-.75s1.800.75 3 .7c1.250-.02 2-.75 2.800-1.900.9-1.300 1.250-2.500 1.270-2.600-.03-.01-2.400-.9-2.470-3.700zM14.100 5.600c.65-.8 1.100-1.900 1-3-.95.04-2.100.64-2.800 1.450-.6.700-1.150 1.850-1 2.900 1.050.08 2.150-.5 2.800-1.350z"/></svg>
+        <b>Finder</b><span>File</span><span>Edit</span><span>View</span>
+      </span>
+      <span class="mb-right"><span>Wi-Fi</span><span id="mbclock">9:41 AM</span></span>
+    </div>
+    <div class="notch-zone" id="zone">
+      <svg class="trace hidden" id="trace-demo" aria-hidden="true">
+        <path class="track"></path><path class="glow"></path><path class="line"></path><path class="comet"></path>
+        <circle class="tip" r="4.5"></circle>
+      </svg>
+      <div class="pill" id="pill" tabindex="0" role="group" aria-label="n0tch demo. Hover, or press Enter, to open it.">
+        <span class="wing wing-l" data-slot="icons"></span>
+        <span class="wing wing-r"><span class="wr-text" id="wrt"></span><span class="bars"><i></i><i></i><i></i><i></i><i></i></span></span>
+        <div class="card" id="card">
+          <div class="now">
+            <span class="art"></span>
+            <span class="meta"><b id="ctitle">Afterglow</b><span id="cartist">The Lanterns</span></span>
+            <span class="bars"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div class="scrub"><span class="time" id="ct0">1:02</span><span class="bar"><i id="cfill"></i></span><span class="time" id="ct1">-2:32</span></div>
+          <div class="ctls" data-slot="controls"></div>
+        </div>
+      </div>
+    </div>
+    <p class="desk-hint">A working demo: hover the notch, press a button, pick a scene below.</p>
+  </div>
+
+  <div class="chips" role="group" aria-label="Demo scenes">
+    <button class="chip" type="button" data-scene="volume">Volume</button>
+    <button class="chip" type="button" data-scene="brightness">Brightness</button>
+    <button class="chip" type="button" data-scene="charging">Charging</button>
+    <button class="chip" type="button" data-scene="low">Low battery</button>
+    <button class="chip" type="button" data-scene="download">Download</button>
+    <button class="chip" type="button" data-scene="music">Now playing</button>
+  </div>
+  <p class="caption" id="caption" aria-live="polite"></p>
+</section>
+
+<!-- 7. Details -->
+<section class="grid-section" id="more" aria-labelledby="moreh">
+  <h2 id="moreh" class="reveal">And the details.</h2>
+  <div class="grid">
+    <div class="tile reveal"><div class="ic">↓</div><h3>Downloads</h3><p>Safari, Chrome and Firefox downloads trace their own progress around the notch, with a one-click Show in Finder.</p></div>
+    <div class="tile reveal"><div class="ic">⌘</div><h3>Keys and gestures</h3><p>Volume and brightness keys draw a line instead of the system pop-up. Scroll over the notch for volume or tracks. Press and hold to mute.</p></div>
+    <div class="tile reveal"><div class="ic">▭</div><h3>The shelf</h3><p>Drag a file, image, link or text to the notch to park it. Drop it on AirDrop, or drag it back out. Items clear after an hour unless you pin them.</p></div>
+    <div class="tile reveal"><div class="ic">◔</div><h3>Timers and Focus</h3><p>Start a timer and the line drains around the notch. Your Focus mode shows beside it, so you always know when Do Not Disturb is on.</p></div>
+    <div class="tile reveal"><div class="ic">▮</div><h3>Battery</h3><p>An honest battery glyph, warnings at 30, 20, 10 and 5 percent, and a green flash when you are full.</p></div>
+    <div class="tile reveal"><div class="ic">⚙</div><h3>One Settings window</h3><p>Every switch is in one place with a plain explanation, from haptics to how tall the notch should fit on your Mac.</p></div>
+    <div class="tile reveal"><div class="ic">∿</div><h3>Real audio spectrum</h3><p>Optional. Make the level meter move with the actual sound. n0tch only measures levels on your Mac; nothing is recorded.</p></div>
+    <div class="tile reveal"><div class="ic">◐</div><h3>Any Mac</h3><p>Built for the notch, but works on Macs without one by drawing a virtual notch at the top of the screen.</p></div>
+    <div class="tile reveal"><div class="ic">◆</div><h3>Native and small</h3><p>Swift, SwiftUI and AppKit. No Electron, no web view, no account, no analytics.</p></div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="band reveal">
+    <p class="kicker">Privacy</p>
+    <h2>Almost nothing<br>leaves your Mac.</h2>
+    <p>n0tch has no account and no analytics. The only time it talks to the internet is to look up an album cover from Apple's public iTunes search when your player does not provide one, and you can turn that off in Settings.</p>
+    <div class="facts">
+      <div class="fact"><b>No account</b><span>Nothing to sign in to.</span></div>
+      <div class="fact"><b>No telemetry</b><span>No analytics, crash reporting or tracking.</span></div>
+      <div class="fact"><b>One lookup</b><span>Song title and artist, to Apple, for a cover. Optional.</span></div>
+      <div class="fact"><b>Local only</b><span>Commands and hooks use a private socket on your Mac.</span></div>
+    </div>
+    <p class="small-print"><a href="privacy">Read the full privacy details</a> · <a href="security">Security and permissions</a></p>
+  </div>
+</section>
+
+<section class="download" id="download">
+  <div class="box reveal">
+    <img class="icon" src="assets/n0tch.png" width="108" height="108" alt="n0tch app icon">
+    <h2>Give the notch<br>a job.</h2>
+    <p>n0tch 0.1.0 developer preview for Apple Silicon Macs on macOS 14 or later. Signed and notarized by Apple.</p>
+    <p><a class="btn primary magnet" href="https://github.com/alvinyeboah/n0tch/releases/latest">Download n0tch for Mac</a></p>
+    <p class="small-print">Open the disk image and drag n0tch to Applications. On first launch, allow <b>Accessibility</b> so n0tch can take over the volume and brightness keys. <a href="https://github.com/alvinyeboah/n0tch/releases">All versions and checksums</a>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>© 2026 Alvin Yeboah · n0tch is an independent project.</span>
+  <nav aria-label="Footer">
+    <a href="privacy">Privacy</a>
+    <a href="security">Security</a>
+    <a href="https://github.com/alvinyeboah/n0tch">GitHub</a>
+    <a href="https://github.com/alvinyeboah/n0tch/issues">Feedback</a>
+    <a href="https://aether.alvinyeboah.com">Aether</a>
+  </nav>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
