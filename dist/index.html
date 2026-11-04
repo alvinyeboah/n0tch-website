@@ -53,7 +53,6 @@
     <div class="anchor" id="danchor"><div class="sn" data-notch></div></div>
     <div class="big-label" id="dlabel"><span class="bl-name" id="dlname">Volume</span><span class="bl-val" id="dlval">0%</span></div>
     <p class="end-line" id="dend">Hover. Press. Scroll.<br><span class="grad">It is all one surface.</span></p>
-    <div class="cue" id="dcue" aria-hidden="true"><span>Scroll</span><i></i></div>
   </div>
 </section>
 
@@ -111,7 +110,7 @@
     </div>
     <div class="sparkles" id="lsparks" aria-hidden="true"></div>
     <div class="lock-title" id="ltitle"><b>Afterglow</b><span>The Lanterns</span></div>
-    <div class="lock-signin" aria-hidden="true"><i class="avatar"></i><span class="pillbox">Touch ID or Enter Password</span></div>
+    <div class="lock-signin" aria-hidden="true"><span class="pillbox">Touch ID or Enter Password</span></div>
     <div class="lock-dim" id="ldim" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h1zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg></div>
     <div class="chapter-copy left lockcopy">
       <p class="kicker">Lock screen</p>
@@ -189,17 +188,92 @@
 
 <!-- 7. Details -->
 <section class="grid-section" id="more" aria-labelledby="moreh">
-  <h2 id="moreh" class="reveal">And the details.</h2>
-  <div class="grid">
-    <div class="tile reveal"><div class="ic">↓</div><h3>Downloads</h3><p>Safari, Chrome and Firefox downloads trace their own progress around the notch, with a one-click Show in Finder.</p></div>
-    <div class="tile reveal"><div class="ic">⌘</div><h3>Keys and gestures</h3><p>Volume and brightness keys draw a line instead of the system pop-up. Scroll over the notch for volume or tracks. Press and hold to mute.</p></div>
-    <div class="tile reveal"><div class="ic">▭</div><h3>The shelf</h3><p>Drag a file, image, link or text to the notch to park it. Drop it on AirDrop, or drag it back out. Items clear after an hour unless you pin them.</p></div>
-    <div class="tile reveal"><div class="ic">◔</div><h3>Timers and Focus</h3><p>Start a timer and the line drains around the notch. Your Focus mode shows beside it, so you always know when Do Not Disturb is on.</p></div>
-    <div class="tile reveal"><div class="ic">▮</div><h3>Battery</h3><p>An honest battery glyph, warnings at 30, 20, 10 and 5 percent, and a green flash when you are full.</p></div>
-    <div class="tile reveal"><div class="ic">⚙</div><h3>One Settings window</h3><p>Every switch is in one place with a plain explanation, from haptics to how tall the notch should fit on your Mac.</p></div>
-    <div class="tile reveal"><div class="ic">∿</div><h3>Real audio spectrum</h3><p>Optional. Make the level meter move with the actual sound. n0tch only measures levels on your Mac; nothing is recorded.</p></div>
-    <div class="tile reveal"><div class="ic">◐</div><h3>Any Mac</h3><p>Built for the notch, but works on Macs without one by drawing a virtual notch at the top of the screen.</p></div>
-    <div class="tile reveal"><div class="ic">◆</div><h3>Native and small</h3><p>Swift, SwiftUI and AppKit. No Electron, no web view, no account, no analytics.</p></div>
+  <p class="kicker center reveal">The details</p>
+  <h2 id="moreh" class="reveal">Small things,<br>done properly.</h2>
+  <div class="bento">
+
+    <div class="tile bt reveal b-dl">
+      <div class="viz viz-dl" aria-hidden="true">
+        <div class="mini-notch"><span class="mn-ic"></span><span class="mn-pct"><b class="p1">Downloading</b><b class="p2">Done</b></span></div>
+        <div class="mini-track"><i></i></div>
+        <span class="mini-chip">Show in Finder</span>
+      </div>
+      <h3>Downloads trace themselves</h3>
+      <p>Safari, Chrome and Firefox downloads draw their own progress around the notch, finish with a green check, and offer a one-click Show in Finder.</p>
+    </div>
+
+    <div class="tile bt reveal b-keys">
+      <div class="viz viz-keys" aria-hidden="true">
+        <div class="keys"><span class="key">F11</span><span class="key">F12</span><span class="key wide">hold</span></div>
+        <div class="mini-track thin"><i></i></div>
+      </div>
+      <h3>Keys and gestures</h3>
+      <p>Volume and brightness keys draw a line instead of the system pop-up. Two-finger scroll over the notch changes volume or skips tracks, with a tap of haptics on every step. Press and hold to mute.</p>
+    </div>
+
+    <div class="tile bt reveal b-shelf">
+      <div class="viz viz-shelf" aria-hidden="true">
+        <span class="sh sh1">Report.pdf</span><span class="sh sh2">photo.png</span><span class="sh sh3">link</span><span class="sh sh4">Notes</span>
+      </div>
+      <h3>The shelf</h3>
+      <p>Drop a file, image, link or text on the notch to park it. Send it to AirDrop or drag it back out. Clears after an hour unless pinned.</p>
+    </div>
+
+    <div class="tile bt reveal b-timer">
+      <div class="viz viz-timer" aria-hidden="true">
+        <svg viewBox="0 0 80 80"><circle class="rt" cx="40" cy="40" r="32"/><circle class="rp" cx="40" cy="40" r="32"/></svg>
+        <span class="moon">Focus</span>
+      </div>
+      <h3>Timers and Focus</h3>
+      <p>Start a timer and the line drains around the notch. Your Focus mode sits beside it, so you always know when Do Not Disturb is on.</p>
+    </div>
+
+    <div class="tile bt reveal b-batt">
+      <div class="viz viz-batt" aria-hidden="true">
+        <div class="bt-row">
+          <span class="bat b30"><i></i></span><span class="bat b20"><i></i></span><span class="bat b10"><i></i></span><span class="bat b5"><i></i></span><span class="bat bfull"><i></i></span>
+        </div>
+        <div class="bt-lab"><span>30</span><span>20</span><span>10</span><span>5</span><span>full</span></div>
+      </div>
+      <h3>Battery that tells the truth</h3>
+      <p>A glyph drawn from your real charge, warnings at 30, 20, 10 and 5 percent, and a green flash when you are full.</p>
+    </div>
+
+    <div class="tile bt reveal b-spec">
+      <div class="viz viz-spec" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h3>Real audio spectrum</h3>
+      <p>Optional. Make the meter move with the actual sound. Only levels are measured on your Mac; nothing is recorded.</p>
+    </div>
+
+    <div class="tile bt reveal b-set">
+      <div class="viz viz-set" aria-hidden="true">
+        <div class="row"><span>Haptics</span><b class="sw on"></b></div>
+        <div class="row"><span>Lock screen record</span><b class="sw on"></b></div>
+        <div class="row"><span>Look up covers</span><b class="sw auto"></b></div>
+      </div>
+      <h3>One Settings window</h3>
+      <p>Every switch in one place, each with a plain explanation, from haptics to how tall the notch should sit.</p>
+    </div>
+
+    <div class="tile bt reveal b-mac">
+      <div class="viz viz-mac" aria-hidden="true">
+        <div class="scr"><i class="real"></i><span>With a notch</span></div>
+        <div class="scr"><i class="virt"></i><span>Without</span></div>
+      </div>
+      <h3>Any Mac</h3>
+      <p>Built for the notch, and it draws a virtual one at the top of the screen on Macs without one.</p>
+    </div>
+
+    <div class="tile bt reveal b-native">
+      <div class="stats">
+        <div><b>2.6<small> MB</small></b><span>the whole download</span></div>
+        <div><b>0</b><span>accounts</span></div>
+        <div><b>0</b><span>analytics</span></div>
+        <div><b>1</b><span>optional network call</span></div>
+      </div>
+      <h3>Native, small, quiet</h3>
+      <p>Swift, SwiftUI and AppKit. No Electron, no web view, nothing running that you did not ask for.</p>
+    </div>
   </div>
 </section>
 

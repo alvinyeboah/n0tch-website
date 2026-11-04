@@ -149,7 +149,7 @@
 
   // ---- 1. Dive into the notch ----
   function setupDive() {
-    const anchor = byId('danchor'), copy = byId('dcopy'), cue = byId('dcue'), wall = byId('dwall');
+    const anchor = byId('danchor'), copy = byId('dcopy'), wall = byId('dwall');
     const label = byId('dlabel'), name = byId('dlname'), val = byId('dlval'), end = byId('dend');
     const n = new Notch($('.sn', anchor));
     UPDATE.dive = (p, now) => {
@@ -162,7 +162,6 @@
       copy.style.opacity = (1 - away).toFixed(3);
       copy.style.transform = `translateY(calc(-46% - ${(away * 60).toFixed(1)}px)) scale(${(1 + away * 0.07).toFixed(3)})`;
       copy.style.pointerEvents = away > 0.5 ? 'none' : 'auto';
-      cue.style.opacity = (1 - seg(p, 0, 0.06)).toFixed(3);
       wall.style.transform = `scale(${lerp(1, 1.4, z1).toFixed(3)})`;
       wall.style.opacity = (1 - 0.6 * z1).toFixed(3);
 
