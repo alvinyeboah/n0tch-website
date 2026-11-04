@@ -22,7 +22,7 @@
   <h2>The short version</h2>
   <ul>
     <li>No account, no sign-in, no analytics, no crash reporting, no advertising.</li>
-    <li>The only network request n0tch makes is an optional album cover lookup (see below). You can switch it off.</li>
+    <li>n0tch makes two kinds of network request, both optional: a once-a-day check for a newer version, and an album cover lookup (see below).</li>
     <li>This website uses no cookies and no analytics either.</li>
   </ul>
 
@@ -40,7 +40,8 @@
   <p>If you tap the heart in Apple Music, n0tch asks the Music app to favorite the current song. macOS asks you to allow that.</p>
 
   <h2>What leaves your Mac</h2>
-  <p>One thing, and only sometimes: when your player does not provide a cover, n0tch asks <b>Apple's public iTunes search</b> for one, sending the <b>song title and artist</b>. Apple's own privacy policy applies to that request. No other information is sent, and nothing is sent when a cover is already available.</p>
+  <p><b>Update checks.</b> Once a day, n0tch asks GitHub for the newest release of n0tch, the same list anyone can open on the releases page. The request carries the app name and version (as a standard user-agent) and nothing else: no identifier, account or information about your Mac. When you choose to update, it downloads the new version from the same GitHub page. You can turn the daily check off in <b>Settings → About → Check for updates automatically</b>; then n0tch never contacts GitHub unless you press Check Now.</p>
+  <p><b>Album covers.</b> Only sometimes: when your player does not provide a cover, n0tch asks <b>Apple's public iTunes search</b> for one, sending the <b>song title and artist</b>. Apple's own privacy policy applies to that request. No other information is sent, and nothing is sent when a cover is already available.</p>
   <p>You can turn it off in <b>Settings → Now Playing → Look up missing album covers online</b>. n0tch then shows a placeholder instead.</p>
 
   <h2>What n0tch keeps</h2>
@@ -53,7 +54,7 @@
 
   <h2>Questions</h2>
   <p>Open an issue at <a href="https://github.com/alvinyeboah/n0tch/issues">github.com/alvinyeboah/n0tch</a>. Please do not include private information.</p>
-  <p><small>Last updated 4 November 2026 for n0tch 0.1.0.</small></p>
+  <p><small>Last updated 4 November 2026 for n0tch 0.1.1.</small></p>
 </main>
 <footer>
   <span>© 2026 Alvin Yeboah</span>

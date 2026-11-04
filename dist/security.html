@@ -49,11 +49,14 @@
   <p>The <code>n0tch</code> command, the Claude Code and Codex hooks and the <code>n0tch://</code> link scheme all talk to the app on your own Mac. The control socket lives in a folder only your account can open and checks that the caller is your account. Messages are small and limited. A click action can only open a web link, reveal a file in Finder, or open Aether. Nothing can run a shell command.</p>
   <p>Any program running as you can ask n0tch to show a message on the notch, the same as it could run the command itself.</p>
 
+  <h2>Updates</h2>
+  <p>n0tch can update itself. It installs an update only if the download comes from n0tch's GitHub release page, matches its published checksum, is signed by the same Apple developer team as the app already running, is notarized by Apple, has the same bundle identifier and a higher version number. Anything else is discarded. You choose when to install, and you can turn automatic checks off in Settings.</p>
+
   <h2>Verifying a download</h2>
   <p>Every release is signed with a Developer ID certificate and notarized by Apple. The release page lists a SHA-256 checksum for each file:</p>
-  <p><code>shasum -a 256 n0tch-0.1.0.dmg</code></p>
+  <p><code>shasum -a 256 n0tch-0.1.1.dmg</code></p>
 
-  <p><small>Last updated 4 November 2026 for n0tch 0.1.0.</small></p>
+  <p><small>Last updated 4 November 2026 for n0tch 0.1.1.</small></p>
 </main>
 <footer>
   <span>© 2026 Alvin Yeboah</span>
