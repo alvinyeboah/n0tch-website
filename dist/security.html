@@ -43,7 +43,7 @@
   </ul>
 
   <h2>The lock screen</h2>
-  <p>The lock screen record is only a picture. It cannot read what you type, does not touch Touch ID or the password field, ignores the mouse, and leaves the area around the macOS clock and sign-in field clear. You can turn it off in Settings.</p>
+  <p>The optional full-screen player covers the system clock and account area. Its record and bottom bar can accept pointer input while locked. Anyone with access to the screen can use enabled playback controls. The overlay checks elapsed time since a key press or click and pointer position to yield to macOS. Press a key for system sign-in. n0tch does not collect typed text, passwords or fingerprints. Turn off the lock screen feature in Settings to disable the overlay.</p>
 
   <h2>Local control</h2>
   <p>The <code>n0tch</code> command, the Claude Code and Codex hooks and the <code>n0tch://</code> link scheme all talk to the app on your own Mac. The control socket lives in a folder only your account can open and checks that the caller is your account. Messages are small and limited. A click action can only open a web link, reveal a file in Finder, or open Aether. Nothing can run a shell command.</p>
@@ -54,9 +54,9 @@
 
   <h2>Verifying a download</h2>
   <p>Every release is signed with a Developer ID certificate and notarized by Apple. The release page lists a SHA-256 checksum for each file:</p>
-  <p><code>shasum -a 256 n0tch-0.1.1.dmg</code></p>
+  <p><code>shasum -a 256 n0tch-0.2.0.dmg</code></p>
 
-  <p><small>Last updated 4 November 2026 for n0tch 0.1.1.</small></p>
+  <p><small>Last updated 22 December 2026 for n0tch 0.2.0.</small></p>
 </main>
 <footer>
   <span>© 2026 Alvin Yeboah</span>

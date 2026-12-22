@@ -22,25 +22,26 @@
   <h2>The short version</h2>
   <ul>
     <li>No account, no sign-in, no analytics, no crash reporting, no advertising.</li>
-    <li>n0tch makes two kinds of network request, both optional: a once-a-day check for a newer version, and an album cover lookup (see below).</li>
+    <li>Optional connections include GitHub for updates, Apple for album covers and LRCLIB for lyrics.</li>
     <li>This website uses no cookies and no analytics either.</li>
   </ul>
 
   <h2>What n0tch reads on your Mac</h2>
-  <p>These stay on your Mac. n0tch does not upload them anywhere.</p>
+  <p>The optional lookups below can send track information to Apple or LRCLIB.</p>
   <table>
     <tr><th>What</th><th>Why</th></tr>
     <tr><td>What is playing: title, artist, album, cover, progress, the app playing it</td><td>To draw the now-playing card and the lock screen record. Read from the Mac's own media controls.</td></tr>
     <tr><td>Volume, brightness, battery and power state</td><td>For the lines around the notch and the battery warnings.</td></tr>
     <tr><td>The volume and brightness keys, and two-finger scrolling while the cursor is over the notch</td><td>To handle them in place of the system pop-up. This uses the Accessibility permission. n0tch does not see or record any other keys or typing.</td></tr>
     <tr><td>Names, sizes and progress of files in your Downloads folder</td><td>To show download progress. File contents are never read.</td></tr>
-    <tr><td>Your current Focus mode (its name and icon only)</td><td>To show a Focus indicator. n0tch does not read notifications, senders or allowed apps.</td></tr>
+    <tr><td>Local account photo and display name</td><td>Shown on the optional full-screen music display. The portrait stays on your Mac.</td></tr>
     <tr><td>System audio levels (only if you turn on Real audio spectrum)</td><td>To make the level meter move with the sound. Only levels are measured; audio is never recorded or stored. macOS asks your permission first.</td></tr>
   </table>
   <p>If you tap the heart in Apple Music, n0tch asks the Music app to favorite the current song. macOS asks you to allow that.</p>
 
   <h2>What leaves your Mac</h2>
   <p><b>Update checks.</b> Once a day, n0tch asks GitHub for the newest release of n0tch, the same list anyone can open on the releases page. The request carries the app name and version (as a standard user-agent) and nothing else: no identifier, account or information about your Mac. When you choose to update, it downloads the new version from the same GitHub page. You can turn the daily check off in <b>Settings → About → Check for updates automatically</b>; then n0tch never contacts GitHub unless you press Check Now.</p>
+  <p><b>Synced lyrics.</b> Online lookup is off by default. If enabled, n0tch queries LRCLIB with the song title and artist for selected players. Anyone nearby can see the lyrics and track on the lock screen and use enabled playback controls. You can import local LRC files instead.</p>
   <p><b>Album covers.</b> Only sometimes: when your player does not provide a cover, n0tch asks <b>Apple's public iTunes search</b> for one, sending the <b>song title and artist</b>. Apple's own privacy policy applies to that request. No other information is sent, and nothing is sent when a cover is already available.</p>
   <p>You can turn it off in <b>Settings → Now Playing → Look up missing album covers online</b>. n0tch then shows a placeholder instead.</p>
 
@@ -50,11 +51,11 @@
     <li><b>The shelf.</b> Files, images, links and text you drop on the notch are copied to <code>~/Library/Application Support/n0tch/shelf</code>. They are deleted after an hour unless you pin them. Pinned items stay until you remove them.</li>
     <li><b>A local control socket</b> in the same folder, used by the <code>n0tch</code> command and hooks. It is private to your user account.</li>
   </ul>
-  <p>n0tch does not keep a history of what you played, downloaded or did.</p>
+  <p>Online lyric results are cached in memory. Imported lyrics and per-song timing adjustments are saved locally.</p>
 
   <h2>Questions</h2>
   <p>Open an issue at <a href="https://github.com/alvinyeboah/n0tch/issues">github.com/alvinyeboah/n0tch</a>. Please do not include private information.</p>
-  <p><small>Last updated 4 November 2026 for n0tch 0.1.1.</small></p>
+  <p><small>Last updated 22 December 2026 for n0tch 0.2.0.</small></p>
 </main>
 <footer>
   <span>© 2026 Alvin Yeboah</span>

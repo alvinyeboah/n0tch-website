@@ -1,0 +1,32 @@
+
+*{box-sizing:border-box}:host{display:block;position:relative;margin:0;background:#100e20;color:#fff8ee;font:500 16px system-ui;overflow:hidden}
+main{height:100dvh;position:relative;background:radial-gradient(ellipse at 32% 50%,#f4836280,transparent 32%),radial-gradient(ellipse at 65% 25%,#544393,transparent 59%),linear-gradient(155deg,#171228 28%,#65335a 52%,#231935 65%,#100e20 85%)}
+header,footer,nav,section{position:absolute;left:50%;translate:-50% -50%;text-align:center}header{top:16%;font-size:2.3vh}strong{display:block;font-size:11vh;line-height:1.06;letter-spacing:-.055em}
+section{top:49%;display:flex;align-items:center;gap:6vw;width:74vw}
+aside{position:relative;width:min(29vh,24vw);flex:none;margin-left:4vw}
+#disc{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#181322 1%,#ffbf91 1.4%,transparent 2%),repeating-radial-gradient(circle,transparent 0 1px,#0005 2px 3px),conic-gradient(#090812,#494451,#090811 23%,#12101a 40%,#58505b,#100f17 68%,#08070e);box-shadow:0 2vh 4vh #08051199,inset 0 0 0 3px #070610,0 0 0 1px #fff7;display:grid;place-items:center}
+#label{width:44%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#151223 4%,transparent 5%),repeating-linear-gradient(0deg,#2a112ebb 0 3%,transparent 3% 6%) bottom/100% 45% no-repeat,radial-gradient(circle at 50% 61%,#ffdc99 30%,transparent 31%),linear-gradient(#544393,#f48362 60%,#361e47);box-shadow:0 0 0 4px #100e20}
+#arm{position:absolute;right:-4%;top:4%;height:72%;width:3%;background:linear-gradient(90deg,#443c4c,#fff8ee,#948796,#322c38);transform-origin:50% 0;border-radius:5px;box-shadow:4px 5px 6px #0008}
+#arm:before,#arm:after{content:'';position:absolute;left:50%;translate:-50% -50%;width:430%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#292330,#ddd 44%,#534962 50%,#16121e 65%)}
+#arm:after{top:96%;width:245%;aspect-ratio:.55;border-radius:15%;background:linear-gradient(90deg,#423d48,#c4bfc0,#615966);border-bottom:3px solid coral}
+article{flex:1;text-align:left;position:relative;font-weight:700;font-size:min(3.85vw,6vh);letter-spacing:-.045em;line-height:1.08}
+p{margin:0;position:absolute;width:100%;top:50%;translate:0 -50%;opacity:0;transition:transform .42s cubic-bezier(.2,.7,.2,1),opacity .32s;transform-origin:left}
+p[data-d="-1"],p[data-d="1"]{opacity:.53;transform:translateY(9vh) scale(.72)}
+p[data-d="-1"]{transform:translateY(-9vh) scale(.72);opacity:.36}
+p[data-d="0"]{opacity:1}span{transition:color .18s,text-shadow .2s} [data-d="0"] .lit{color:#ffbf91;text-shadow:0 0 30px #f4836280}
+small{position:absolute;top:65%;left:50%;translate:-50%;white-space:nowrap;font-size:1.65vh;opacity:.84}
+footer{top:82%;font-size:1.65vh}footer b{display:grid;place-items:center;background:#ffffff29;border:1px solid #fff4;border-radius:100%;width:6vh;height:6vh;margin:0 auto 1vh}
+nav{top:95%;display:flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px}
+button{border:none;border-radius:20px;background:#ffffff18;color:inherit;padding:9px 15px;cursor:pointer}button:hover{background:#fff3}input{accent-color:#ffbf91;width:19vw}output{font-variant-numeric:tabular-nums}
+.single section,.empty section{display:grid;justify-items:center;gap:5vh;width:95vw}.single aside,.empty aside{width:min(20vh,50vw);margin:0}.single article,.empty article{text-align:center;width:100%;font-size:min(6vw,4.4vh)}.single p{transform-origin:center}.single p[data-d="-1"]{opacity:0}.single p[data-d="1"]{transform:translateY(5.7vh) scale(.7)}.single small{top:67%}.single section{top:45%}.empty small{top:62%;font-size:2.4vh}.empty article{display:none}.empty section{top:46%}
+@media(max-aspect-ratio:1){nav{flex-wrap:wrap;width:98%;justify-content:center;top:93%}button{padding:7px 9px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+nav{justify-content:center;gap:6px;font-size:clamp(11px,1.4vh,15px)}
+button{font:inherit}
+@media(max-width:740px){nav{flex-wrap:wrap;width:96%;top:93%}button{padding:6px 8px}input{width:22vw}}
+@media(max-aspect-ratio:1){.single aside{width:min(20vh,42vw)}.single article{font-size:min(8vw,4vh)}strong{font-size:min(18vw,11vh)}}
+@media(max-height:550px){nav{top:93%}footer{top:79%}footer b{display:none}}
+
+header{white-space:nowrap;font-size:min(2.3vh,4.4vw)}
+#arm{rotate:24deg}

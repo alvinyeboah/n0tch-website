@@ -575,3 +575,9 @@ main { overflow-x: clip; }
 .lv.one { color: var(--amber); background: rgba(255, 176, 64, 0.14); }
 .lv.local { color: var(--cyan); background: rgba(25, 230, 255, 0.1); }
 @media (max-width: 900px) { .priv { grid-template-columns: 1fr; gap: 36px; } .privacy { padding-top: 80px; padding-bottom: 80px; } }
+
+#lock {height:auto;scroll-margin-top:64px;padding:0}
+.listening-intro {max-width:840px;padding:clamp(64px,9vw,130px) 24px 52px;margin:auto;text-align:center}
+.listening-intro h2 {font-size:clamp(44px,6vw,88px);letter-spacing:-.055em;line-height:1;margin:16px 0 24px}
+.listening-intro p:not(.kicker) {max-width:620px;margin:12px auto;color:var(--muted);line-height:1.55}
+.listening-intro .fine {font-size:14px}

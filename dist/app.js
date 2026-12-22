@@ -145,7 +145,7 @@
   // ------------------------------------------------------------------------------------------------
   const place = (anchor, y, s) => { anchor.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) scale(${s.toFixed(4)})`; };
   const UPDATE = {};
-  const FINAL = { dive: 0.97, trace: 0.62, music: 0.5, lock: 0.9, act: 0.97 };
+  const FINAL = { dive: 0.97, trace: 0.62, music: 0.5, act: 0.97 };
 
   // ---- 1. Dive into the notch ----
   function setupDive() {
@@ -243,45 +243,6 @@
       cursor.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
       cursor.style.opacity = (seg(p, 0.2, 0.26) * (1 - seg(p, 0.9, 0.97))).toFixed(3);
       bullets.forEach((li, i) => li.classList.toggle('on', i === (p < 0.4 ? 0 : p < 0.7 ? 1 : 2)));
-    };
-  }
-
-  // ---- 4. Lock screen ----
-  function setupLock() {
-    const stage = byId('lrec').closest('.stage');
-    const anchor = byId('lanchor'), rec = byId('lrec'), vinyl = byId('lvinyl'), arm = byId('larm'), glow = byId('lglow');
-    const ring = byId('lring'), title = byId('ltitle'), dim = byId('ldim'), clock = byId('lclock'), sparks = byId('lsparks');
-    const n = new Notch($('.sn', anchor));
-    const copy = $('.lockcopy', stage);
-    for (let i = 0; i < 22; i++) {
-      const s = document.createElement('i');
-      s.style.left = `${(8 + ((i * 37) % 84))}%`; s.style.top = `${(30 + ((i * 53) % 55))}%`;
-      s.style.animationDelay = `${(-(i * 0.9) % 7).toFixed(2)}s`; s.style.animationDuration = `${(5 + (i % 5)).toFixed(1)}s`;
-      sparks.appendChild(s);
-    }
-    const spin = { angle: 0, speed: 0 };
-    UPDATE.lock = (p, now, dt) => {
-      const vw = innerWidth, vh = innerHeight;
-      place(anchor, 0, clamp(vw / 1100, 0.8, 1.2));
-      dim.style.opacity = (1 - seg(p, 0.04, 0.15)).toFixed(3);
-      dim.style.pointerEvents = 'none';
-      clock.style.opacity = seg(p, 0.1, 0.2).toFixed(3);
-      if (copy) copy.style.opacity = vw < 900 ? (1 - seg(p, 0.08, 0.18)).toFixed(3) : '';
-
-      const recIn = ease(seg(p, 0.14, 0.28)), armDown = ease(seg(p, 0.22, 0.36)), prog = seg(p, 0.36, 1);
-      rec.style.opacity = recIn.toFixed(3);
-      rec.style.transform = `scale(${lerp(0.72, 1, recIn).toFixed(3)})`;
-      // Needle lands first, then the record spins up; it coasts down if you scroll back.
-      arm.style.setProperty('--arm', `${(lerp(-2, 17, armDown) + prog * 22).toFixed(2)}deg`);
-      const target = armDown > 0.85 ? 200 : 0;
-      spin.speed += (target - spin.speed) * (1 - Math.exp(-dt / (target ? 0.7 : 1.4)));
-      spin.angle = (spin.angle + spin.speed * dt) % 360;
-      vinyl.style.transform = `rotate(${spin.angle.toFixed(2)}deg)`;
-      ring.style.strokeDashoffset = (100 - prog * 100).toFixed(2);
-      glow.style.opacity = (ease(seg(p, 0.3, 0.6)) * (0.8 + 0.2 * Math.sin(now / 420))).toFixed(3);
-      sparks.style.opacity = seg(p, 0.42, 0.6).toFixed(3);
-      title.style.opacity = seg(p, 0.5, 0.62).toFixed(3);
-      n.render({ open: 0, wings: seg(p, 0.3, 0.38) > 0.5 ? 1 : 0, icon: 'music', kind: 'bars' }, now);
     };
   }
 
@@ -484,7 +445,7 @@
   // The engine: one animation loop turns scroll position into chapter progress
   // ------------------------------------------------------------------------------------------------
   function start() {
-    setupDive(); setupTrace(); setupMusic(); setupLock(); setupAct(); setupPlay(); setupEffects();
+    setupDive(); setupTrace(); setupMusic(); setupAct(); setupPlay(); setupEffects();
     const chapters = $$('.chapter').map((el) => ({ el, name: el.dataset.chapter, p: 0, inited: false }));
     const nav = byId('nav'), bar = byId('progress');
     let last = performance.now();

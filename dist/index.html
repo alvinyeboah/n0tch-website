@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#050609">
 <title>n0tch — The notch, finally useful</title>
-<meta name="description" content="n0tch turns the Mac notch into a live, glanceable surface: now playing, volume and brightness, downloads, AI tasks and a spinning record on your lock screen. Native Swift, no account, no telemetry.">
+<meta name="description" content="n0tch turns the Mac notch into a live, glanceable surface: now playing, volume and brightness, downloads, AI tasks and synced lyrics on your lock screen. Native Swift, no account, no telemetry.">
 <link rel="canonical" href="https://n0tch.alvinyeboah.com/">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="n0tch">
 <meta property="og:title" content="n0tch — The notch, finally useful">
-<meta property="og:description" content="Now playing, volume, downloads, AI tasks and a spinning record on your lock screen, all around the Mac notch. Native Swift, no telemetry.">
+<meta property="og:description" content="Now playing, volume, downloads, AI tasks and synced lyrics on your lock screen, all around the Mac notch. Native Swift, no telemetry.">
 <meta property="og:url" content="https://n0tch.alvinyeboah.com/">
 <meta property="og:image" content="https://n0tch.alvinyeboah.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="A live, glanceable surface around the Mac notch. Native Swift, no telemetry.">
 <meta name="twitter:image" content="https://n0tch.alvinyeboah.com/assets/og.jpg">
 <link rel="stylesheet" href="styles.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"n0tch","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14+","description":"n0tch turns the Mac notch into a live, glanceable surface: now playing, volume and brightness, downloads, AI tasks and a spinning record on the lock screen.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://n0tch.alvinyeboah.com/","downloadUrl":"https://github.com/alvinyeboah/n0tch/releases/latest"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"n0tch","applicationCategory":"UtilitiesApplication","operatingSystem":"macOS 14+","description":"n0tch turns the Mac notch into a live, glanceable surface: now playing, volume and brightness, downloads, AI tasks and synced lyrics on the lock screen.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://n0tch.alvinyeboah.com/","downloadUrl":"https://github.com/alvinyeboah/n0tch/releases/download/v0.2.0/n0tch-0.2.0.dmg"}</script>
 </head>
 <body>
 <a class="skip" href="#play">Skip to the demo</a>
@@ -45,10 +45,10 @@
   <div class="stage">
     <div class="wall" id="dwall"></div>
     <div class="dive-copy" id="dcopy">
-      <p class="eyebrow">Developer preview · macOS 14+ · Apple Silicon</p>
+      <p class="eyebrow">0.2.0 · Developer preview · macOS 14+ · Apple Silicon</p>
       <h1>The notch,<br><span class="grad">finally useful.</span></h1>
-      <p class="lede">Your music, volume, downloads and AI tasks, and a spinning record on your lock screen. Native Swift. No account. No telemetry.</p>
-      <div class="cta"><a class="btn primary magnet" href="#download">Download for Mac</a><a class="btn magnet" href="#play">Try the demo</a></div>
+      <p class="lede">Your music, volume, downloads and AI tasks, and synced lyrics on your lock screen. Native Swift. No account. No telemetry.</p>
+      <div class="cta"><a class="btn primary magnet" href="#download">Download for Mac</a><a class="btn magnet" href="#lock">Try synced lyrics</a></div>
     </div>
     <div class="anchor" id="danchor"><div class="sn" data-notch></div></div>
     <div class="big-label" id="dlabel"><span class="bl-name" id="dlname">Volume</span><span class="bl-val" id="dlval">0%</span></div>
@@ -96,29 +96,20 @@
 </section>
 
 <!-- 4. Lock screen -->
-<section class="chapter" id="lock" data-chapter="lock">
-  <div class="stage lockstage">
-    <div class="lockwall" aria-hidden="true"></div>
-    <div class="lock-clock" id="lclock" aria-hidden="true"><div class="lc-date">Tuesday 4 November</div><div class="lc-time">9:41</div></div>
-    <div class="anchor" id="lanchor"><div class="sn" data-notch></div></div>
-    <div class="rec" id="lrec" aria-hidden="true">
-      <div class="rglow" id="lglow"></div>
-      <svg class="rring" viewBox="0 0 100 100"><circle class="rt" cx="50" cy="50" r="48"/><circle class="rp" id="lring" cx="50" cy="50" r="48" pathLength="100"/></svg>
-      <div class="vinyl2" id="lvinyl"></div>
-      <div class="sheen2"></div>
-      <div class="arm2" id="larm"></div>
-    </div>
-    <div class="sparkles" id="lsparks" aria-hidden="true"></div>
-    <div class="lock-title" id="ltitle"><b>Afterglow</b><span>The Lanterns</span></div>
-    <div class="lock-signin" aria-hidden="true"><span class="pillbox">Touch ID or Enter Password</span></div>
-    <div class="lock-dim" id="ldim" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1h1zm2 0h6V8a3 3 0 0 0-6 0v2z"/></svg></div>
-    <div class="chapter-copy left lockcopy">
-      <p class="kicker">Lock screen</p>
-      <h2>A record,<br>on your lock screen.</h2>
-      <p>While music plays and your Mac is locked, a large record spins above the lock screen. The needle lowers, the record spins up, and the cover is the label. Pause and it coasts to a stop.</p>
-      <p class="fine">Experimental. It uses a private macOS feature, so it can break after a macOS update. Tested on macOS 27. The area around the clock and sign-in field is always left clear.</p>
-    </div>
+<section id="lock" aria-labelledby="lyric-heading">
+  <div class="listening-intro">
+    <p class="kicker">New in 0.2.0 · Lock screen</p>
+    <h2 id="lyric-heading">Sing along <span class="grad">while locked.</span></h2>
+    <p>Play a song in Music or Spotify. Follow one line in Single or see the next verse beside the vinyl in Sleeve. Try the controls below with a silent sample.</p>
+    <p class="fine">Experimental on macOS. Enable lyrics in Lock Screen settings and choose LRCLIB lookup or import a timed LRC file. Timing varies by song. macOS handles sign-in.</p>
   </div>
+  <template id="listening-template"><link rel="stylesheet" href="/listening.css">
+<div id="player"><main><header>Monday, December 21<strong>9:41</strong></header>
+<section><aside><div id=disc><div id=label></div></div><div id=arm></div></aside><article></article></section>
+<small>Coast Road　·　Ama West</small><footer><b>AW</b>Ama</footer>
+<nav><button id=play>Pause</button><input type=range min=0 max=31.99 step=.01 aria-label="Track position"><output></output><button id=mode>Try Single</button><button id=words>Line sync</button><button id=missing>No lyrics</button></nav></main></div>
+</template>
+  <div id="listening-demo"></div>
 </section>
 
 <!-- 5. Activities -->
@@ -222,10 +213,10 @@
     <div class="tile bt reveal b-timer">
       <div class="viz viz-timer" aria-hidden="true">
         <svg viewBox="0 0 80 80"><circle class="rt" cx="40" cy="40" r="32"/><circle class="rp" cx="40" cy="40" r="32"/></svg>
-        <span class="moon">Focus</span>
+        <span class="moon">Timer</span>
       </div>
-      <h3>Timers and Focus</h3>
-      <p>Start a timer and the line drains around the notch. Your Focus mode sits beside it, so you always know when Do Not Disturb is on.</p>
+      <h3>Timers at a glance</h3>
+      <p>Start a timer and the line drains around the notch.</p>
     </div>
 
     <div class="tile bt reveal b-batt">
@@ -248,7 +239,7 @@
     <div class="tile bt reveal b-set">
       <div class="viz viz-set" aria-hidden="true">
         <div class="row"><span>Haptics</span><b class="sw on"></b></div>
-        <div class="row"><span>Lock screen record</span><b class="sw on"></b></div>
+        <div class="row"><span>Lock screen lyrics</span><b class="sw on"></b></div>
         <div class="row"><span>Look up covers</span><b class="sw auto"></b></div>
       </div>
       <h3>One Settings window</h3>
@@ -266,10 +257,10 @@
 
     <div class="tile bt reveal b-native">
       <div class="stats">
-        <div><b>2.6<small> MB</small></b><span>the whole download</span></div>
+        <div><b>3.0<small> MB</small></b><span>the whole download</span></div>
         <div><b>0</b><span>accounts</span></div>
         <div><b>0</b><span>analytics</span></div>
-        <div><b>2</b><span>optional network calls</span></div>
+        <div><b>3</b><span>optional online features</span></div>
       </div>
       <h3>Native, small, quiet</h3>
       <p>Swift, SwiftUI and AppKit. No Electron, no web view, nothing running that you did not ask for.</p>
@@ -282,7 +273,7 @@
     <div class="priv-copy">
       <p class="kicker">Privacy</p>
       <h2 id="privh">Almost nothing<br>leaves your Mac.</h2>
-      <p>n0tch has no account and no analytics. It talks to the internet only to check GitHub for a newer version once a day, and to look up an album cover from Apple's public iTunes search when your player does not provide one. Both can be turned off in Settings.</p>
+      <p>n0tch has no account and no analytics. You control three online features in Settings. GitHub provides updates. Apple can find missing album covers. If you enable online lyrics, LRCLIB receives song titles and artist names.</p>
       <p class="priv-links"><a class="btn" href="privacy">Read the privacy details</a><a class="plain" href="security">Security and permissions</a></p>
     </div>
     <ul class="ledger" aria-label="What n0tch collects">
@@ -290,7 +281,7 @@
       <li><span class="lk">Analytics</span><span class="lv none">None</span></li>
       <li><span class="lk">Crash reports</span><span class="lv none">None</span></li>
       <li><span class="lk">Advertising</span><span class="lv none">None</span></li>
-      <li class="one"><span class="lk">Network calls<small>A daily check for updates, and song title and artist to Apple for a cover. Both optional.</small></span><span class="lv one">2</span></li>
+      <li class="one"><span class="lk">Network calls<small>Updates via GitHub, covers via Apple and synced lyrics via LRCLIB. All optional.</small></span><span class="lv one">3</span></li>
       <li><span class="lk">Commands and hooks<small>A private socket on your Mac.</small></span><span class="lv local">Local</span></li>
     </ul>
   </div>
@@ -300,8 +291,8 @@
   <div class="box reveal">
     <img class="icon" src="assets/n0tch.png" width="108" height="108" alt="n0tch app icon">
     <h2>Give the notch<br>a job.</h2>
-    <p>n0tch 0.1.1 developer preview for Apple Silicon Macs on macOS 14 or later. Signed and notarized by Apple.</p>
-    <p><a class="btn primary magnet" href="https://github.com/alvinyeboah/n0tch/releases/latest">Download n0tch for Mac</a></p>
+    <p>n0tch 0.2.0 developer preview for Apple Silicon Macs on macOS 14 or later. Signed and notarized by Apple.</p>
+    <p><a class="btn primary magnet" href="https://github.com/alvinyeboah/n0tch/releases/download/v0.2.0/n0tch-0.2.0.dmg">Download n0tch for Mac</a></p>
     <p class="small-print">Open the disk image and drag n0tch to Applications. On first launch, allow <b>Accessibility</b> so n0tch can take over the volume and brightness keys. <a href="https://github.com/alvinyeboah/n0tch/releases">All versions and checksums</a>.</p>
   </div>
 </section>
@@ -317,6 +308,7 @@
     <a href="https://aether.alvinyeboah.com">Aether</a>
   </nav>
 </footer>
+<script src="listening.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
